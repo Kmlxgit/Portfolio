@@ -1,0 +1,16 @@
+{
+  "name": "kamal-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node tests/serve.mjs 5055",
+    "test:contrast": "node tests/contrast.mjs",
+    "test:size": "node tests/size.mjs",
+    "test:content": "node tests/content.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "test": "npm run test:contrast && npm run test:size && npm run test:content && npm run test:e2e"
+  },
+  "devDependencies": {
+    "playwright-core": "1.48.2"
+  }
+}

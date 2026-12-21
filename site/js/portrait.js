@@ -18,7 +18,9 @@
   var TEXT = [244, 244, 246], GREEN = [142, 245, 138], YELLOW = [227, 233, 53];
 
   var W = 0, H = 0, dpr = 1, cell = 8, cols = 0, rows = 0;
-  var lum = null, alpha = null, glyph = null, heads = [], speeds = [], sil = null;
+  var lum = null, alpha = null, glyph = null, heads = [], speeds = [], sil = null, under = null, inFace = null;
+  // where the face is in kamal.webp (fractions of width and height): kept clear and backed by the photo
+  var FACE = { x: 0.525, y: 0.215, rx: 0.15, ry: 0.165 };
   var pointer = null, visible = true, raf = 0, last = 0, active = false;
 
   function sample() {
@@ -37,7 +39,7 @@
     o.drawImage(img, 0, 0, cols, rows);
     var d;
     try { d = o.getImageData(0, 0, cols, rows).data; } catch (e) { return false; } // tainted (file://): keep the photo
-    lum = new Float32Array(cols * rows); alpha = new Float32Array(cols * rows); glyph = new Uint8Array(cols * rows);
+    lum = new Float32Array(cols * rows); alpha = new Float32Array(cols * rows); glyph = new Uint8Array(cols * rows); inFace = new Uint8Array(cols * rows);
     for (var i = 0; i < cols * rows; i++) {
       var a = d[i * 4 + 3] / 255;
       var l = (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255;
@@ -46,6 +48,8 @@
       var y = Math.floor(i / cols) / rows;
       a *= y > 0.82 ? Math.max(0, 1 - (y - 0.82) / 0.18) : 1;
       lum[i] = l; alpha[i] = a;
+      var fx = ((i % cols) / cols - FACE.x) / FACE.rx, fy = (Math.floor(i / cols) / rows - FACE.y) / FACE.ry;
+      inFace[i] = Math.max(0, 1 - Math.sqrt(fx * fx + fy * fy)) > 0 ? 1 : 0;
       glyph[i] = Math.floor(Math.random() * 256);
     }
     // dark silhouette behind the characters, so the big name passes behind the figure
@@ -57,6 +61,21 @@
     var g = sc.createLinearGradient(0, 0, 0, sil.height);
     g.addColorStop(0, 'rgba(5,5,5,0.94)'); g.addColorStop(0.8, 'rgba(5,5,5,0.94)'); g.addColorStop(1, 'rgba(5,5,5,0)');
     sc.fillStyle = g; sc.fillRect(0, 0, sil.width, sil.height);
+    // the photo itself, faint over the body and clearer over the face, under the characters
+    under = document.createElement('canvas');
+    under.width = canvas.width; under.height = canvas.height;
+    var uc = under.getContext('2d');
+    var face = document.createElement('canvas');
+    face.width = under.width; face.height = under.height;
+    var fc = face.getContext('2d');
+    fc.drawImage(img, 0, 0, face.width, face.height);
+    fc.globalCompositeOperation = 'destination-in';
+    var cx = FACE.x * face.width, cy = FACE.y * face.height, rr = FACE.ry * face.height * 1.35;
+    var rg = fc.createRadialGradient(cx, cy, rr * 0.35, cx, cy, rr);
+    rg.addColorStop(0, 'rgba(5,5,5,0.78)'); rg.addColorStop(1, 'rgba(5,5,5,0)');
+    fc.fillStyle = rg; fc.fillRect(0, 0, face.width, face.height);
+    uc.globalAlpha = 0.14; uc.drawImage(img, 0, 0, under.width, under.height);
+    uc.globalAlpha = 1; uc.drawImage(face, 0, 0);
     heads = []; speeds = [];
     for (var c = 0; c < cols; c++) { heads.push(Math.random() * rows * 2 - rows); speeds.push(6 + Math.random() * 14); }
     return true;
@@ -68,6 +87,7 @@
     var dt = Math.min(0.1, (now - last) / 1000); last = now;
     ctx.clearRect(0, 0, W, H);
     if (sil) ctx.drawImage(sil, 0, 0, W, H);
+    if (under) ctx.drawImage(under, 0, 0, W, H);
     ctx.font = '400 ' + cell + 'px "JetBrains Mono", ui-monospace, monospace';
     ctx.textBaseline = 'top';
     var cw = W / cols;
@@ -78,7 +98,7 @@
         if (a < 0.12) continue;
         var l = lum[i];
         var x = c * cw, y = r * cell;
-        var trail = reduce ? -1 : heads[c] - r;
+        var trail = reduce || inFace[i] ? -1 : heads[c] - r; // no rain across the face
         if (trail >= 0 && trail < 12) {
           // rain: a bright head and a fading green tail, with glyphs that keep changing
           if (Math.random() < 0.3) glyph[i] = Math.floor(Math.random() * 256);
@@ -90,7 +110,7 @@
         if (!reduce && Math.random() < 0.004) glyph[i] = Math.floor(Math.random() * 256);
         var idx = Math.min(RAMP.length - 1, Math.floor(0.08 * RAMP.length + l * RAMP.length * 0.95 + (glyph[i] % 3) * 0.34 - 0.34));
         if (idx <= 0) idx = 1;
-        ctx.fillStyle = rgba(TEXT, a * (0.3 + l * 0.7));
+        ctx.fillStyle = rgba(TEXT, a * (0.3 + l * 0.7) * (inFace[i] ? 0.7 : 1));
         ctx.fillText(RAMP[idx], x, y);
       }
     }

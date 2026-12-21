@@ -14,18 +14,22 @@ const browser = await chromium.launch({ executablePath: CHROME });
 
 // Opens the site in a fresh context, fails the test on any console error / page error.
 async function withPage(opts, fn) {
-  const { init, ...ctxOpts } = opts;
+  const { init, block, url, media, allowErrors, ...ctxOpts } = opts;
   const ctx = await browser.newContext(ctxOpts);
   if (init) await ctx.addInitScript(init);
+  if (block) await ctx.route(block, (route) => route.abort());
   ctx.setDefaultTimeout(5000);
   const page = await ctx.newPage();
   const errors = [];
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   page.on('pageerror', (e) => errors.push(e.message));
+  if (!block) page.on('requestfailed', (r) => errors.push(`request failed: ${r.url()}`));
+  if (media) await page.emulateMedia({ media });
   try {
-    await page.goto(URL_);
+    await page.goto(url || URL_);
     await fn(page, ctx);
-    if (errors.length) throw new Error(`console errors: ${errors.join(' | ')}`);
+    const unexpected = allowErrors ? errors.filter((e) => !allowErrors.test(e)) : errors;
+    if (unexpected.length) throw new Error(`console errors: ${unexpected.join(' | ')}`);
   } finally {
     await ctx.close();
   }

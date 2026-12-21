@@ -31,6 +31,11 @@
   /* Reveal sections as they scroll into view. */
   var items = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window) {
+    // Anything already on screen stays visible; only later items animate in.
+    items.forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in');
+    });
+    root.classList.add('reveal-ready');
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {

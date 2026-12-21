@@ -39,6 +39,37 @@ export default ({ withPage, assert, URL_ }) => ({
     assert(res.status === 200, `favicon.svg status ${res.status}`);
   },
 
+  async mainJsFailedContentVisible() {
+    // The blocked script's own load failure is the only console error allowed.
+    await withPage({ block: '**/js/main.js', allowErrors: /^Failed to load resource: net::ERR_FAILED$/ }, async (page) => {
+      await page.waitForTimeout(1500);
+      const ops = await page.$$eval('[data-reveal]', (els) => els.map((el) => getComputedStyle(el).opacity));
+      assert(ops.length > 0 && ops.every((o) => o === '1'), `content hidden when main.js fails: ${ops.filter((o) => o !== '1').length}/${ops.length} hidden`);
+    });
+  },
+
+  async printShowsAllContent() {
+    await withPage({ media: 'print' }, async (page) => {
+      const ops = await page.$$eval('[data-reveal]', (els) => els.map((el) => getComputedStyle(el).opacity));
+      assert(ops.length > 0 && ops.every((o) => o === '1'), `content hidden in print: ${ops.filter((o) => o !== '1').length}/${ops.length} hidden`);
+    });
+  },
+
+  async worksFromDisk() {
+    const file = 'file://' + new URL('../site/index.html', import.meta.url).pathname;
+    // Chrome blocks <link rel=preload crossorigin> fonts over file:// (browser rule); the @font-face loads still work.
+    const preloadCors = /fonts\/(inter-var-latin|instrument-serif-400)\.woff2|^Failed to load resource: net::ERR_FAILED$/;
+    await withPage({ url: file, allowErrors: preloadCors }, async (page) => {
+      await page.waitForTimeout(300);
+      const bg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+      assert(bg !== '', 'stylesheet not applied when opened from disk');
+      const fontOk = await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('16px Inter'); });
+      assert(fontOk, 'Inter font not loaded when opened from disk');
+      const resume = await page.getAttribute('a[download]', 'href');
+      assert(!resume.startsWith('/'), `resume link is root-absolute (${resume}); breaks from disk`);
+    });
+  },
+
   async resumeServed() {
     const res = await fetch(new URL('/resume.pdf', URL_));
     assert(res.status === 200, `resume.pdf status ${res.status}`);

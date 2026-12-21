@@ -1,24 +1,30 @@
-# Kamal Sagpariya — AI/ML Engineer portfolio
+# Kamal Sagpariya // AI/ML Engineer portfolio
 
 A single static page: hand-written HTML, CSS and a little JavaScript. No framework, no build step, no trackers.
-The whole site is about 130 KB, plus the 100 KB résumé PDF.
+The whole site is about 250 KB (a third of it the portrait photo), plus the 100 KB resume PDF.
+
+The look is a dark HUD style: wide display type, small monospace labels with `//` separators, numbered
+project sheets, a section menu docked to the bottom of a framed screen, a scrolling ticker, a short boot screen, and a portrait in the hero drawn as live ASCII with green code rain
+(move the cursor over it to see the real photo).
 
 ```
-site/            ← everything that gets deployed
-  index.html     ← all content lives here
-  css/style.css  ← colours (light + dark tokens at the top), type and layout
-  js/main.js     ← theme toggle + scroll reveal
-  fonts/         ← Instrument Serif + Inter (self-hosted, SIL Open Font License)
-  resume.pdf     ← the "Download résumé" file
+site/            everything that gets deployed
+  index.html     all content lives here
+  css/style.css  colour tokens at the top, then type and layout
+  js/portrait.js the hero portrait as ASCII on a canvas (the photo stays for screen readers, no-JS and print)
+  kamal.webp     the portrait: cut out, toned to the site's black and white, 741 x 820
+  js/main.js     boot screen, letter reveal, HUD and bottom menu, project view toggle, clocks
+  fonts/         Unbounded, JetBrains Mono, Inter (self-hosted, SIL Open Font License)
+  resume.pdf     the "Download resume" file
   favicon.svg
-tests/           ← checks; not deployed
+tests/           checks; not deployed
 ```
 
 ## Preview locally
 
 ```bash
 npm install          # only needed for the browser tests
-npm run serve        # → http://localhost:5055
+npm run serve        # then open http://localhost:5055
 ```
 
 You can also just open `site/index.html` in a browser.
@@ -29,24 +35,21 @@ You can also just open `site/index.html` in a browser.
 npm test
 ```
 
-- **contrast** — every text colour passes WCAG AA on its background in both themes; no pure white or black.
-- **size** — `site/` (without the PDF) stays under 250 KB.
-- **content** — nav links resolve, key facts are present, no phone number, safe external links, meta tags.
-- **e2e** — headless Chromium: theme follows the system, toggle works and persists (even with storage
-  blocked), keyboard focus is visible, no sideways scroll at 320px, content visible with JS off or
-  reduced motion.
+- **contrast**: every text colour passes WCAG AA on its background; no pure white or black.
+- **size**: `site/` (without the PDF) stays under 250 KB.
+- **content**: nav links resolve, key facts are present (Bosc Tech Labs in Gandhinagar),
+  no phone number, safe external links, meta tags.
+- **copy**: no em or en dashes and no accented letters anywhere in the site or this README.
+- **e2e**: headless Chromium. The boot screen shows once per session, gets out of the way by itself even
+  if the script fails, and is skipped with reduced motion. The HUD and the bottom menu follow the scroll, the
+  menu works on phones, the project grid/list toggle works, the projects sit in equal columns, the portrait renders as ASCII (and as a
+  plain photo without JS) without covering the intro, keyboard focus is visible, there is no sideways
+  scroll at 320px, and content stays visible with JS off, with reduced motion and in print.
 
 The browser tests use the Chromium that Playwright installs at `~/.cache/ms-playwright/chromium-1148`
-(run `npx playwright@1.48.2 install chromium` once if it's missing).
+(run `npx playwright@1.48.2 install chromium` once if it's missing). Stop `npm run serve` first, because
+the tests start their own server on port 5055.
 
-## Update content
+## Deploy
 
-- Text: edit `site/index.html`.
-- Résumé: replace `site/resume.pdf` (keep the name).
-- Colours: the `--bg / --surface / --text / --muted / --accent / --line` tokens at the top of
-  `site/css/style.css`. Keep the three dark blocks identical. `npm run test:contrast` checks both.
-
-## Deploy (Vercel)
-
-`vercel.json` serves `site/` as-is with no build. Import the repo in Vercel (framework: "Other"), or run
-`npx vercel --prod` from this folder. Any static host works — just upload the `site/` folder.
+`vercel.json` serves `site/` as is. Any static host works: upload the contents of `site/`.

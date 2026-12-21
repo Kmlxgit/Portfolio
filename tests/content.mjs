@@ -9,7 +9,7 @@ const check = (ok, msg) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${msg}`); if (
 const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
 for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) check(ids.has(target), `anchor #${target} has a matching id`);
 
-for (const s of ['CricVision', 'Blog Interlinker', 'Recipe Scraper', 'Bosc Tech Labs', 'Darshan University', '8.41', 'AI/ML Engineer'])
+for (const s of ['CricVision', 'Blog Interlinker', 'Recipe Scraper', 'Bosc Tech Labs', 'Darshan University', '8.41', 'AI/ML Engineer', 'Gandhinagar'])
   check(text.includes(s), `mentions "${s}"`);
 
 for (const id of ['work', 'experience', 'skills', 'projects', 'about', 'contact']) check(ids.has(id), `section #${id} exists`);
@@ -25,16 +25,20 @@ check(/href="resume\.pdf"[^>]*download/.test(html), 'resume link points to resum
 check(/href="mailto:kamal07\.work@gmail\.com"/.test(html), 'email link present');
 check(!/https?:\/\/(fonts\.googleapis|fonts\.gstatic|cdn\.|unpkg|cdnjs)/.test(html), 'no third-party runtime requests');
 
-check(/<title>Kamal Sagpariya — AI\/ML Engineer<\/title>/.test(html), 'page title');
+check(/<title>Kamal Sagpariya \/\/ AI\/ML Engineer<\/title>/.test(html), 'page title');
 check(/<meta name="description" content="[^"]{50,}"/.test(html), 'meta description');
 for (const prop of ['og:title', 'og:description', 'og:type']) check(html.includes(`property="${prop}"`), `meta ${prop}`);
 check(/<link rel="icon" href="favicon\.svg" type="image\/svg\+xml"/.test(html), 'svg favicon linked');
-check(/<meta name="theme-color" content="#[0-9a-f]{6}" media="\(prefers-color-scheme: light\)"/.test(html), 'theme-color for light');
-check(/<link rel="preload" href="fonts\/inter-var-latin\.woff2" as="font" type="font\/woff2" crossorigin/.test(html), 'body font preloaded');
+check(/<img src="kamal\.webp" width="\d+" height="\d+" alt="[^"]{10,}"/.test(html), 'portrait has size and alt text');
+check(/<meta name="theme-color" content="#[0-9a-f]{6}"/.test(html), 'theme-color');
+for (const font of ['inter-var-latin', 'unbounded-var-latin'])
+  check(new RegExp(`<link rel="preload" href="fonts/${font}\\.woff2" as="font" type="font/woff2" crossorigin`).test(html), `${font} preloaded`);
 
-// Claims must come from the résumé: no job-preference claims, and don't place the company in a city.
+// Location: Kamal confirmed the company is in Gandhinagar, and that he lived in Rajkot (where he studied).
+// Don't say where he lives now, and no job-preference claims.
 check(!/remote/i.test(text), 'no unsupported "remote work" claim');
-check(!/Bosc Tech Labs in /.test(text.replace(/\s+/g, ' ')), 'company not placed in a city');
+check(/Bosc Tech Labs[^.]{0,40}Gandhinagar/.test(text.replace(/\s+/g, ' ')), 'company placed in Gandhinagar');
+check(!/(based|live|living) in Rajkot|from Rajkot/i.test(text), 'makes no claim about living in Rajkot');
 
 if (failed) { console.log(`\n${failed} content check(s) failed`); process.exit(1); }
 console.log('\nall content checks passed');

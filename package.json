@@ -7,8 +7,9 @@
     "test:contrast": "node tests/contrast.mjs",
     "test:size": "node tests/size.mjs",
     "test:content": "node tests/content.mjs",
+    "test:copy": "node tests/copy.mjs",
     "test:e2e": "node tests/e2e.mjs",
-    "test": "npm run test:contrast && npm run test:size && npm run test:content && npm run test:e2e"
+    "test": "npm run test:contrast && npm run test:size && npm run test:content && npm run test:copy && npm run test:e2e"
   },
   "devDependencies": {
     "playwright-core": "1.48.2"

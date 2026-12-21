@@ -7,6 +7,16 @@ export default ({ withPage, assert, URL_ }) => ({
     });
   },
 
+  async noClippedTextAt320() {
+    // body clips horizontal overflow, so measure the text itself: big nowrap headings must fit the screen.
+    await withPage({ viewport: { width: 320, height: 700 }, reducedMotion: 'reduce' }, async (page) => {
+      const clipped = await page.evaluate(() => [...document.querySelectorAll('.giant, .hero-line, .contact-mail, .case-title, .statement span')]
+        .map((el) => { const r = document.createRange(); r.selectNodeContents(el); return [el.textContent.trim(), r.getBoundingClientRect().right]; })
+        .filter(([, right]) => right > innerWidth + 0.5));
+      assert(clipped.length === 0, `text runs off a 320px screen: ${clipped.map(([t, r]) => `${t} (${Math.round(r)}px)`).join(', ')}`);
+    });
+  },
+
   async noJsContentVisible() {
     await withPage({ javaScriptEnabled: false }, async (page) => {
       const n = await page.locator('[data-reveal]').count();
@@ -58,7 +68,7 @@ export default ({ withPage, assert, URL_ }) => ({
   async worksFromDisk() {
     const file = 'file://' + new URL('../site/index.html', import.meta.url).pathname;
     // Chrome blocks <link rel=preload crossorigin> fonts over file:// (browser rule); the @font-face loads still work.
-    const preloadCors = /fonts\/(inter-var-latin|instrument-serif-400)\.woff2|^Failed to load resource: net::ERR_FAILED$/;
+    const preloadCors = /fonts\/(inter-var-latin|unbounded-var-latin)\.woff2|^Failed to load resource: net::ERR_FAILED$/;
     await withPage({ url: file, allowErrors: preloadCors }, async (page) => {
       await page.waitForTimeout(300);
       const bg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());

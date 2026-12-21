@@ -3,362 +3,422 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kamal Sagpariya — AI/ML Engineer</title>
-    <meta name="description" content="Kamal Sagpariya — AI/ML Engineer building computer-vision and LLM systems: pose estimation, custom YOLO models, embeddings and GPU-accelerated FastAPI services." />
+    <title>Kamal Sagpariya // AI/ML Engineer</title>
+    <meta name="description" content="Kamal Sagpariya is an AI/ML engineer at Bosc Tech Labs in Gandhinagar. He builds computer vision and LLM systems: ball tracking, pose estimation, custom YOLO models and FastAPI services on GPUs." />
     <meta name="author" content="Kamal Sagpariya" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Kamal Sagpariya — AI/ML Engineer" />
-    <meta property="og:description" content="Computer vision &amp; LLM systems, from model to production API." />
+    <meta property="og:title" content="Kamal Sagpariya // AI/ML Engineer" />
+    <meta property="og:description" content="Computer vision and LLM systems, built and shipped. Ball tracking, pose estimation, embeddings and FastAPI on CUDA." />
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#f3ede2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#17140f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/unbounded-var-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script>
-      /* Apply the saved theme before first paint (no flash). */
+      /* Runs before first paint. Shows the boot screen once per session, never with reduced motion. */
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'light' || t === 'dark') d.dataset.theme = t;
-        } catch (e) {}
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var seen = false;
+        try { seen = sessionStorage.getItem('booted') === '1'; sessionStorage.setItem('booted', '1'); } catch (e) {}
+        if (!seen) d.classList.add('boot');
       })();
     </script>
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/main.js" defer></script>
+    <script src="js/portrait.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
+    <!-- Boot screen: shown by the head script, removed by main.js, and hidden by CSS on its own after 2.8s as a fallback. -->
+    <div id="boot" aria-hidden="true">
+      <svg class="boot-reticle" viewBox="0 0 240 240">
+        <circle cx="120" cy="120" r="104" class="ring ring-a" />
+        <circle cx="120" cy="120" r="84" class="ring ring-b" />
+        <circle cx="120" cy="120" r="62" class="ring ring-c" />
+        <path class="boot-sweep" d="M120 120 L120 16" />
+        <path class="boot-box" d="M84 92v-12h12M156 92v-12h-12M84 148v12h12M156 148v12h-12" />
+        <text x="120" y="130" text-anchor="middle" class="boot-mono">KS</text>
+      </svg>
+      <p class="boot-count">[<span id="boot-n">000</span>]</p>
+      <p class="boot-label">Loading weights // ks_portfolio.pt</p>
+    </div>
+
     <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="brand" href="#top" aria-label="Kamal Sagpariya — back to top">Kamal<span>.</span></a>
-        <nav class="nav" aria-label="Sections">
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
-          </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6" />
-            <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-          </svg>
-        </button>
-      </div>
+      <a class="brand" href="#top" aria-label="Kamal Sagpariya, back to top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M3 3h9v4H7v18h5v4H3zM29 3h-9v4h5v18h-5v4h9z" />
+          <path d="M12 9h3v6l5-6h4l-6 7 6 7h-4l-5-6v6h-3z" />
+        </svg>
+        <span class="brand-name">Kamal Sagpariya</span>
+      </a>
+      <a class="top-link" href="resume.pdf" download="Kamal_Sagpariya_AI_ML_Engineer.pdf"><span class="rule"></span>Resume</a>
     </header>
 
+    <!-- Screen frame with corner marks. Decorative. -->
+    <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <!-- Section menu: a tab docked to the bottom of the screen. -->
+    <nav id="site-nav" class="nav dock" aria-label="Sections">
+      <a href="#top">Home</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">Record</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- HUD chrome. Decorative; the same facts are in the page. -->
+    <div class="hud" aria-hidden="true">
+      <div class="hud-left">
+        <p class="hud-big"><span id="hud-pct">000</span><small>%</small></p>
+        <p>Next <span class="sep">//</span> <span id="hud-next">Work</span></p>
+        <p class="hud-dim">Scroll <span id="hud-scroll">00000</span> / <span id="hud-total">00000</span></p>
+      </div>
+      <div class="hud-right">
+        <div>
+          <p class="hud-big" id="hud-chapter"><span id="hud-num">01</span><small>/07</small> <span id="hud-name" class="hud-name">Home</span></p>
+          <p class="hud-dim">GNR <span class="sep">//</span> 23.21 N 72.63 E</p>
+        </div>
+        <svg class="hud-stack" viewBox="0 0 44 52">
+          <path d="M22 4 40 12 22 20 4 12Z" /><path d="M22 10 40 18 22 26 4 18Z" /><path d="M22 16 40 24 22 32 4 24Z" />
+          <path d="M22 22 40 30 22 38 4 30Z" /><path d="M22 28 40 36 22 44 4 36Z" /><path d="M22 34 40 42 22 50 4 42Z" />
+          <path d="M22 40 40 48 22 56 4 48Z" />
+        </svg>
+      </div>
+    </div>
+
     <main id="main">
-      <!-- ============ Hero ============ -->
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="wrap">
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Kamal Sagpariya &middot; AI/ML Engineer</p>
-          <h1 id="hero-title" class="hero-title">Computer vision &amp; LLM systems, <em>from model to production&nbsp;API.</em></h1>
-          <p class="hero-lede">
-            I&rsquo;m an AI/ML Engineer at Bosc Tech Labs, based in Rajkot, India. I design GPU-accelerated vision pipelines &mdash;
-            pose estimation, custom YOLO models, ball tracking &mdash; and ship them as FastAPI services on Docker and CUDA.
-            I also build LLM and embedding pipelines with Gemini and local models via Ollama.
-          </p>
+      <!-- ============ 01 Home ============ -->
+      <section class="hero" id="top" data-chapter="Home" aria-labelledby="hero-title">
+        <p class="hero-kicker"><span class="rule"></span>AI/ML Engineer<span class="rule"></span></p>
+        <p class="hero-side">ID <span class="sep">//</span> KS-2026 <span class="sep">//</span> Computer vision unit</p>
+        <div class="hero-stage">
+          <h1 id="hero-title" class="hero-name">
+            <span class="hero-line" data-split>Kamal</span>
+            <span class="hero-line hero-line-2" data-split>Sagpariya</span>
+          </h1>
+          <figure class="portrait">
+            <img src="kamal.webp" width="741" height="820" alt="Kamal Sagpariya, smiling, in a knit sweater" fetchpriority="high" decoding="async" />
+            <span class="face-box" aria-hidden="true"><b>kamal 0.99</b></span>
+          </figure>
+        </div>
+        <div class="hero-foot">
+          <p class="hero-lede">I build computer vision and LLM systems and get them running in production. Lately that means cricket: finding the ball in match video and reading a batter&rsquo;s body from pose.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="resume.pdf" download="Kamal_Sagpariya_AI_ML_Engineer.pdf">
-              Download r&eacute;sum&eacute;
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v9m0 0L4.5 7.5M8 11l3.5-3.5M3 14h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="btn" href="mailto:kamal07.work@gmail.com">Email me</a>
-            <a class="btn btn-ghost" href="https://github.com/Kmlxgit" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>
+            <a class="btn btn-primary" href="mailto:kamal07.work@gmail.com"><span>Email me</span></a>
+            <a class="btn" href="https://github.com/Kmlxgit" target="_blank" rel="noopener noreferrer"><span>GitHub &#8599;</span></a>
           </div>
+        </div>
+      </section>
 
-          <dl class="hero-stats">
-            <div><dt>Ball-tracking accuracy</dt><dd>65&rarr;90<small>%</small></dd></div>
-            <div><dt>Custom YOLO models</dt><dd>5</dd></div>
-            <div><dt>Blogs auto-interlinked</dt><dd>~170</dd></div>
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>[ Now shipping ] <i>//</i> CricVision API <i>//</i> Ball tracking 65% to 90% <i>//</i> 5 custom YOLO models <i>//</i> Pose estimation <i>//</i> FastAPI on CUDA <i>//</i> Llama 3.1 via Ollama <i>//</i> Gemini 2.5 Flash <i>//</i> 170 blogs interlinked <i>//</i></span>
+          <span>[ Now shipping ] <i>//</i> CricVision API <i>//</i> Ball tracking 65% to 90% <i>//</i> 5 custom YOLO models <i>//</i> Pose estimation <i>//</i> FastAPI on CUDA <i>//</i> Llama 3.1 via Ollama <i>//</i> Gemini 2.5 Flash <i>//</i> 170 blogs interlinked <i>//</i></span>
+        </div>
+      </div>
+
+      <section class="section manifesto" id="intro" data-chapter="Home" aria-labelledby="intro-title">
+        <p class="index" data-reveal><span class="rule"></span>Index <span class="sep">//</span> About me</p>
+        <h2 id="intro-title" class="statement" data-reveal>
+          <span class="st-wide">The model</span>
+          <span class="st-plain">is only half</span>
+          <span class="st-wide st-accent">the job.</span>
+        </h2>
+        <div class="intro-cols" data-reveal>
+          <p>The other half is getting it to run on a GPU server, behind an API, and keeping it up when real users send real video. I like doing both halves.</p>
+          <p>I&rsquo;m Kamal. I studied computer engineering at Darshan University in Rajkot, and I work as an AI/ML engineer at Bosc Tech Labs in Gandhinagar. Most of my work is computer vision for cricket. I also build LLM tools with Gemini and with local models on Ollama.</p>
+        </div>
+      </section>
+
+      <!-- ============ 02 Work ============ -->
+      <section class="section" id="work" data-chapter="Work" aria-labelledby="work-title">
+        <header class="section-head" data-reveal>
+          <p class="index"><span class="rule"></span>Index <span class="sep">//</span> Selected work</p>
+          <h2 id="work-title" class="giant" data-split>Work</h2>
+          <p class="section-meta">Archive [03] <span class="sep">//</span> Bosc Tech Labs <span class="sep">//</span> 2025 to 2026</p>
+          <p class="section-sub">The code is private, so this is how each one works.</p>
+        </header>
+
+        <article class="case" data-reveal>
+          <div class="case-bar"><span class="prj">PRJ_001</span><span>Computer vision</span><span class="case-sheet">Sheet 01 / 03</span></div>
+          <h3 class="case-title">CricVision API</h3>
+          <p class="case-summary">Backend for an AI cricket coaching app. You upload match video, and it finds the ball, maps where it pitched, and works out how the batter moved their weight.</p>
+          <dl class="spec">
+            <div><dt>Field</dt><dd>COMPUTER_VISION / SPORTS_ANALYTICS</dd></div>
+            <div><dt>Stack</dt><dd>PYTHON / FASTAPI / PYTORCH / ULTRALYTICS_YOLO / OPENCV / DOCKER / FFMPEG / FIREBASE / AZURE_BLOB</dd></div>
           </dl>
-        </div>
-      </section>
-
-      <!-- ============ Selected work ============ -->
-      <section class="section" id="work" aria-labelledby="work-title">
-        <div class="wrap">
-          <header class="section-head" data-reveal>
-            <p class="label"><span>01</span> Selected work</p>
-            <h2 id="work-title">Systems I&rsquo;ve designed and shipped</h2>
-            <p class="section-sub">Production work at Bosc Tech Labs. The code is private, so here&rsquo;s how each one works.</p>
-          </header>
-
-          <article class="case" data-reveal>
-            <div class="case-main">
-              <p class="case-kicker">Computer vision &middot; Sports analytics</p>
-              <h3>CricVision API</h3>
-              <p class="case-summary">A GPU-accelerated video-analysis backend for AI cricket coaching &mdash; it tracks the ball, maps the pitch and reads a batter&rsquo;s weight transfer from pose.</p>
-              <ul class="case-points">
-                <li>Three async REST endpoints &mdash; video processing, shot analysis and pitch map &mdash; running long jobs as background tasks with Firebase push notifications.</li>
-                <li>Raised ball-tracking accuracy from 65% to 90% with static-ball filtering, motion-outlier rejection and gap-filling of up to 4 frames; detects pitch and impact points and renders path-overlay videos.</li>
-                <li>Weight-transfer module: pose-based centre-of-mass estimation (&ge;85% of body mass tracked), Savitzky&ndash;Golay smoothing, and a view-robust front/back weight % fused from 3 cues &mdash; COM offset, ankle lift and knee flexion.</li>
-              </ul>
-            </div>
-            <dl class="metrics">
-              <div><dt>Ball-tracking accuracy</dt><dd>65&rarr;90<small>%</small></dd></div>
-              <div><dt>Custom YOLO models</dt><dd>5</dd></div>
-              <div><dt>Body keypoints tracked</dt><dd>12</dd></div>
-            </dl>
-            <ol class="pipeline" aria-label="CricVision pipeline">
-              <li>Match video</li>
-              <li>YOLO detection</li>
-              <li>Track &amp; gap-fill</li>
-              <li>Pose &amp; weight %</li>
-              <li>Pitch map &amp; overlay</li>
+          <dl class="metrics">
+            <div><dd>90<small>%</small></dd><dt>Ball tracking, up from 65%</dt></div>
+            <div><dd>5</dd><dt>Custom YOLO models</dt></div>
+            <div><dd>12</dd><dt>Body keypoints tracked</dt></div>
+          </dl>
+          <div class="case-body">
+            <ol class="layers" aria-label="CricVision pipeline">
+              <li><b>L1</b><span>Input</span>Match video</li>
+              <li><b>L2</b><span>Detect</span>YOLO, ball and players</li>
+              <li><b>L3</b><span>Track</span>Fill gaps up to 4 frames</li>
+              <li><b>L4</b><span>Pose</span>Centre of mass, weight %</li>
+              <li><b>L5</b><span>Output</span>Pitch map, overlay video</li>
             </ol>
-            <ul class="tags" aria-label="Tech used">
-              <li>Python</li><li>FastAPI</li><li>PyTorch</li><li>Ultralytics YOLO</li><li>OpenCV</li><li>Docker</li><li>FFmpeg</li><li>Firebase</li><li>Azure Blob Storage</li>
+            <ul class="notes">
+              <li>Three async endpoints: process a video, analyse a shot, build a pitch map. Long jobs run in the background and send a Firebase push when they finish.</li>
+              <li>Ball tracking went from 65% to 90%. Most of that came from dropping balls that weren&rsquo;t moving, rejecting motion outliers, and filling gaps of up to 4 frames. It also finds the pitch and impact points and renders the ball&rsquo;s path over the video.</li>
+              <li>The weight-transfer module estimates centre of mass from pose (covering at least 85% of body mass), smooths it with a Savitzky-Golay filter, and combines three signals: COM offset, ankle lift and knee bend. It holds up from different camera angles.</li>
             </ul>
-          </article>
-
-          <article class="case" data-reveal>
-            <div class="case-main">
-              <p class="case-kicker">NLP &middot; Embeddings &middot; Local LLM</p>
-              <h3>Blog Interlinker</h3>
-              <p class="case-summary">An AI-assisted SEO tool that reads a whole blog and inserts contextual internal links &mdash; with a human approving every change before it goes live.</p>
-              <ul class="case-points">
-                <li>A 9-step resumable NLP pipeline that scrapes ~170 blogs and inserts contextual internal links.</li>
-                <li>Matches blogs and paragraphs with text embeddings (nomic-embed-text, similarity &ge; 0.80) and rule-based link budgets &mdash; inbound caps of 15 per blog and boosts for orphan posts.</li>
-                <li>A local LLM (Llama 3.1 via Ollama) writes anchor text, checked by code-level validation and a judge step, then an Approve / Reject viewer before dry-run-first publishing over the WordPress REST API.</li>
-              </ul>
-            </div>
-            <dl class="metrics">
-              <div><dt>Blogs processed</dt><dd>~170</dd></div>
-              <div><dt>Resumable pipeline steps</dt><dd>9</dd></div>
-              <div><dt>Similarity threshold</dt><dd>&ge;0.80</dd></div>
-            </dl>
-            <ol class="pipeline" aria-label="Blog Interlinker pipeline">
-              <li>Scrape blogs</li>
-              <li>Embed paragraphs</li>
-              <li>Match &amp; budget links</li>
-              <li>LLM anchor text</li>
-              <li>Judge &amp; human review</li>
-              <li>Publish (dry-run first)</li>
-            </ol>
-            <ul class="tags" aria-label="Tech used">
-              <li>Python</li><li>Ollama</li><li>Llama 3.1</li><li>nomic-embed-text</li><li>Text embeddings</li><li>WordPress REST API</li><li>NumPy</li>
-            </ul>
-          </article>
-
-          <article class="case" data-reveal>
-            <div class="case-main">
-              <p class="case-kicker">Multimodal LLM &middot; Backend</p>
-              <h3>Recipe Scraper API</h3>
-              <p class="case-summary">A production FastAPI backend that turns social videos, article URLs and images into structured recipes using Gemini 2.5 Flash.</p>
-              <ul class="case-points">
-                <li>Extracts recipes from YouTube, Instagram, TikTok and Facebook as well as article URLs and images.</li>
-                <li>Audio transcription, image OCR and caption extraction with yt-dlp and Instaloader feed the model.</li>
-                <li>Secured with SHA-256 hashed API keys and Redis rate limiting at 100 requests per hour per key.</li>
-              </ul>
-            </div>
-            <dl class="metrics">
-              <div><dt>Social platforms</dt><dd>4</dd></div>
-              <div><dt>Requests / hour / key</dt><dd>100</dd></div>
-              <div><dt>Hashed API keys</dt><dd class="metric-word">SHA-256</dd></div>
-            </dl>
-            <ol class="pipeline" aria-label="Recipe Scraper pipeline">
-              <li>Video, URL or image</li>
-              <li>yt-dlp &middot; Instaloader</li>
-              <li>Transcribe &middot; OCR &middot; captions</li>
-              <li>Gemini 2.5 Flash</li>
-              <li>Structured recipe</li>
-            </ol>
-            <ul class="tags" aria-label="Tech used">
-              <li>Python</li><li>FastAPI</li><li>Gemini 2.5 Flash</li><li>Redis</li><li>yt-dlp</li><li>Instaloader</li><li>Pydantic</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <!-- ============ Experience ============ -->
-      <section class="section" id="experience" aria-labelledby="exp-title">
-        <div class="wrap">
-          <header class="section-head" data-reveal>
-            <p class="label"><span>02</span> Experience</p>
-            <h2 id="exp-title">Where I&rsquo;ve been building</h2>
-          </header>
-
-          <ol class="timeline">
-            <li class="role" data-reveal>
-              <div class="role-when">May 2026 &ndash; Present</div>
-              <div class="role-body">
-                <h3>AI/ML Engineer <span>&middot; Bosc Tech Labs</span></h3>
-                <ul>
-                  <li>Developed computer-vision pipelines with pose estimation and 5 custom YOLO models, including a weight-transfer module that tracks 12 body keypoints and fuses 3 cues into a weight %.</li>
-                  <li>Deployed GPU-accelerated inference services with FastAPI, async background tasks and Docker Compose on CUDA, with Azure Blob Storage and Firestore for results.</li>
-                </ul>
-              </div>
-            </li>
-            <li class="role" data-reveal>
-              <div class="role-when">Nov 2025 &ndash; Apr 2026</div>
-              <div class="role-body">
-                <h3>AI/ML Intern <span>&middot; Bosc Tech Labs</span></h3>
-                <ul>
-                  <li>Built production-grade REST APIs in FastAPI with Pydantic, API-key auth and Redis rate limiting; integrated Gemini 2.5 Flash with retries, Prometheus and Sentry.</li>
-                  <li>Contributed to a cricket ball-tracking module: YOLO ball detection, trajectory tracking and gap-filling.</li>
-                </ul>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- ============ Skills ============ -->
-      <section class="section" id="skills" aria-labelledby="skills-title">
-        <div class="wrap">
-          <header class="section-head" data-reveal>
-            <p class="label"><span>03</span> Skills</p>
-            <h2 id="skills-title">The toolkit</h2>
-          </header>
-
-          <div class="skill-grid">
-            <div class="skill-card" data-reveal>
-              <h3>ML &amp; Computer Vision</h3>
-              <ul class="tags">
-                <li>Machine Learning</li><li>Object Detection</li><li>Pose Estimation</li><li>PyTorch</li><li>YOLO</li><li>OpenCV</li>
-              </ul>
-            </div>
-            <div class="skill-card" data-reveal>
-              <h3>Python, LLM &amp; Backend</h3>
-              <ul class="tags">
-                <li>Python</li><li>FastAPI</li><li>REST APIs</li><li>LLMs</li><li>Prompt Engineering</li><li>Embeddings</li><li>Gemini API</li><li>Ollama</li>
-              </ul>
-            </div>
-            <div class="skill-card" data-reveal>
-              <h3>Cloud &amp; DevOps</h3>
-              <ul class="tags">
-                <li>Docker</li><li>CUDA</li><li>Redis</li><li>Firestore</li><li>Azure Blob Storage</li><li>Firebase</li><li>Git</li><li>FFmpeg</li>
-              </ul>
-            </div>
           </div>
-        </div>
+        </article>
+
+        <article class="case" data-reveal>
+          <div class="case-bar"><span class="prj">PRJ_002</span><span>NLP</span><span class="case-sheet">Sheet 02 / 03</span></div>
+          <h3 class="case-title">Blog Interlinker</h3>
+          <p class="case-summary">Reads a whole blog and adds internal links between posts for SEO. A person approves every link before anything goes live.</p>
+          <dl class="spec">
+            <div><dt>Field</dt><dd>NLP / EMBEDDINGS / LOCAL_LLM</dd></div>
+            <div><dt>Stack</dt><dd>PYTHON / OLLAMA / LLAMA_3.1 / NOMIC_EMBED_TEXT / NUMPY / WORDPRESS_REST_API</dd></div>
+          </dl>
+          <dl class="metrics">
+            <div><dd>170</dd><dt>Blogs processed</dt></div>
+            <div><dd>9</dd><dt>Pipeline steps, resumable</dt></div>
+            <div><dd>0.80</dd><dt>Minimum similarity</dt></div>
+          </dl>
+          <div class="case-body">
+            <ol class="layers" aria-label="Blog Interlinker pipeline">
+              <li><b>L1</b><span>Scrape</span>About 170 posts</li>
+              <li><b>L2</b><span>Embed</span>Every paragraph</li>
+              <li><b>L3</b><span>Match</span>Link budgets per post</li>
+              <li><b>L4</b><span>Write</span>Anchor text, Llama 3.1</li>
+              <li><b>L5</b><span>Check</span>Judge step, then a human</li>
+              <li><b>L6</b><span>Publish</span>Dry run first</li>
+            </ol>
+            <ul class="notes">
+              <li>Nine steps, and it can stop and pick up where it left off.</li>
+              <li>Posts and paragraphs are matched with nomic-embed-text embeddings at a similarity of 0.80 or higher. Each post gets at most 15 inbound links, and orphan posts get a boost.</li>
+              <li>Llama 3.1 on Ollama writes the anchor text. Code checks it, a judge step checks it again, and then it lands on an Approve / Reject screen. Publishing through the WordPress API always runs as a dry run first.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="case" data-reveal>
+          <div class="case-bar"><span class="prj">PRJ_003</span><span>Multimodal LLM</span><span class="case-sheet">Sheet 03 / 03</span></div>
+          <h3 class="case-title">Recipe Scraper API</h3>
+          <p class="case-summary">Send it a cooking video, an article link or a photo, and it sends back a structured recipe. Runs on FastAPI with Gemini 2.5 Flash.</p>
+          <dl class="spec">
+            <div><dt>Field</dt><dd>MULTIMODAL_LLM / BACKEND</dd></div>
+            <div><dt>Stack</dt><dd>PYTHON / FASTAPI / GEMINI_2.5_FLASH / REDIS / YT_DLP / INSTALOADER / PYDANTIC</dd></div>
+          </dl>
+          <dl class="metrics">
+            <div><dd>4</dd><dt>Social platforms</dt></div>
+            <div><dd>100</dd><dt>Requests per hour, per key</dt></div>
+            <div><dd class="metric-word">SHA-256</dd><dt>Hashed API keys</dt></div>
+          </dl>
+          <div class="case-body">
+            <ol class="layers" aria-label="Recipe Scraper pipeline">
+              <li><b>L1</b><span>Input</span>Video, URL or image</li>
+              <li><b>L2</b><span>Fetch</span>yt-dlp, Instaloader</li>
+              <li><b>L3</b><span>Extract</span>Transcript, OCR, captions</li>
+              <li><b>L4</b><span>Model</span>Gemini 2.5 Flash</li>
+              <li><b>L5</b><span>Output</span>Structured recipe</li>
+            </ol>
+            <ul class="notes">
+              <li>Works with YouTube, Instagram, TikTok and Facebook, plus article URLs and images.</li>
+              <li>Audio gets transcribed, images go through OCR, captions get pulled, and all of it goes to the model together.</li>
+              <li>API keys are stored as SHA-256 hashes, and Redis limits each key to 100 requests an hour.</li>
+            </ul>
+          </div>
+        </article>
       </section>
 
-      <!-- ============ More projects ============ -->
-      <section class="section" id="projects" aria-labelledby="projects-title">
-        <div class="wrap">
-          <header class="section-head" data-reveal>
-            <p class="label"><span>04</span> More on GitHub</p>
-            <h2 id="projects-title">Smaller builds &amp; experiments</h2>
-          </header>
+      <!-- ============ 03 Experience ============ -->
+      <section class="section" id="experience" data-chapter="Experience" aria-labelledby="exp-title">
+        <header class="section-head" data-reveal>
+          <p class="index"><span class="rule"></span>Index <span class="sep">//</span> Log</p>
+          <h2 id="exp-title" class="giant" data-split>Experience</h2>
+        </header>
+        <ol class="log">
+          <li class="log-row" data-reveal>
+            <p class="log-when">2026.05 <span class="sep">/</span> Now</p>
+            <div>
+              <h3>AI/ML Engineer</h3>
+              <p class="log-org">Bosc Tech Labs <span class="sep">//</span> Gandhinagar</p>
+            </div>
+            <ul>
+              <li>Built computer vision pipelines with pose estimation and 5 custom YOLO models, including a weight-transfer module that tracks 12 body keypoints and turns 3 signals into a weight %.</li>
+              <li>Deployed GPU inference services with FastAPI, async background tasks and Docker Compose on CUDA. Results go to Azure Blob Storage and Firestore.</li>
+            </ul>
+          </li>
+          <li class="log-row" data-reveal>
+            <p class="log-when">2025.11 <span class="sep">/</span> 2026.04</p>
+            <div>
+              <h3>AI/ML Intern</h3>
+              <p class="log-org">Bosc Tech Labs <span class="sep">//</span> Gandhinagar</p>
+            </div>
+            <ul>
+              <li>Built REST APIs in FastAPI with Pydantic, API-key auth and Redis rate limiting. Hooked up Gemini 2.5 Flash with retries, and added Prometheus and Sentry for monitoring.</li>
+              <li>Worked on cricket ball tracking: YOLO ball detection, trajectory tracking and filling in missed frames.</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
 
-          <ul class="project-grid">
-            <li class="project" data-reveal>
-              <a href="https://qa-system-orpin.vercel.app" target="_blank" rel="noopener noreferrer">
-                <span class="project-meta">Web app &middot; Live</span>
-                <h3>QA Platform <span aria-hidden="true">&#8599;</span></h3>
-                <p>Quality assurance and bug tracking for small teams &mdash; projects, defects and a developer queue, with light and dark themes.</p>
-                <span class="project-stack">React &middot; Vite &middot; Tailwind &middot; Supabase</span>
-              </a>
-            </li>
-            <li class="project" data-reveal>
-              <a href="https://github.com/Kmlxgit/TensorTonic-Solutions" target="_blank" rel="noopener noreferrer">
-                <span class="project-meta">ML fundamentals</span>
-                <h3>TensorTonic Solutions <span aria-hidden="true">&#8599;</span></h3>
-                <p>Machine-learning building blocks implemented from scratch &mdash; activations like ReLU, SELU and sigmoid, and min-max scaling.</p>
-                <span class="project-stack">Python &middot; NumPy</span>
-              </a>
-            </li>
-            <li class="project" data-reveal>
-              <a href="https://github.com/Kmlxgit/ML-heart-disease-predictor" target="_blank" rel="noopener noreferrer">
-                <span class="project-meta">Classification</span>
-                <h3>Heart Disease Predictor <span aria-hidden="true">&#8599;</span></h3>
-                <p>A trained heart-disease risk classifier served through a small Python web app.</p>
-                <span class="project-stack">Python &middot; Web app</span>
-              </a>
-            </li>
-            <li class="project" data-reveal>
-              <a href="https://github.com/Kmlxgit/bigMart-sales-prediction-model" target="_blank" rel="noopener noreferrer">
-                <span class="project-meta">Regression</span>
-                <h3>BigMart Sales Prediction <span aria-hidden="true">&#8599;</span></h3>
-                <p>A sales-forecasting model behind a Python web app that logs every prediction it makes.</p>
-                <span class="project-stack">Python &middot; Web app</span>
-              </a>
-            </li>
-            <li class="project" data-reveal>
-              <a href="https://github.com/Kmlxgit/Email-spam-model" target="_blank" rel="noopener noreferrer">
-                <span class="project-meta">NLP &middot; Classification</span>
-                <h3>Email Spam Model <span aria-hidden="true">&#8599;</span></h3>
-                <p>A spam / not-spam text classifier with a simple web front end for trying messages.</p>
-                <span class="project-stack">Python &middot; Web app</span>
-              </a>
-            </li>
-            <li class="project" data-reveal>
-              <a href="https://github.com/Kmlxgit/OpenCV-Learn" target="_blank" rel="noopener noreferrer">
-                <span class="project-meta">Computer vision</span>
-                <h3>OpenCV Experiments <span aria-hidden="true">&#8599;</span></h3>
-                <p>Image and video processing with OpenCV &mdash; filters, flips, rotations and crops, drawing and video handling.</p>
-                <span class="project-stack">Python &middot; OpenCV</span>
-              </a>
-            </li>
+      <!-- ============ 04 Skills ============ -->
+      <section class="section" id="skills" data-chapter="Skills" aria-labelledby="skills-title">
+        <header class="section-head" data-reveal>
+          <p class="index"><span class="rule"></span>Index <span class="sep">//</span> Capabilities</p>
+          <h2 id="skills-title" class="giant" data-split>Skills</h2>
+        </header>
+        <ol class="caps">
+          <li class="cap" data-reveal>
+            <span class="cap-n">01</span>
+            <div>
+              <h3>ML &amp; Computer Vision</h3>
+              <p class="cap-line"><span class="sep">//</span> Detection, pose and tracking on real match footage</p>
+            </div>
+            <ul class="tags"><li>Machine learning</li><li>Object detection</li><li>Pose estimation</li><li>PyTorch</li><li>YOLO</li><li>OpenCV</li></ul>
+          </li>
+          <li class="cap" data-reveal>
+            <span class="cap-n">02</span>
+            <div>
+              <h3>Python, LLM &amp; Backend</h3>
+              <p class="cap-line"><span class="sep">//</span> APIs around models, and LLM pipelines that run locally</p>
+            </div>
+            <ul class="tags"><li>Python</li><li>FastAPI</li><li>REST APIs</li><li>LLMs</li><li>Prompt engineering</li><li>Embeddings</li><li>Gemini API</li><li>Ollama</li></ul>
+          </li>
+          <li class="cap" data-reveal>
+            <span class="cap-n">03</span>
+            <div>
+              <h3>Cloud &amp; DevOps</h3>
+              <p class="cap-line"><span class="sep">//</span> GPU containers, storage, and the plumbing that keeps it all up</p>
+            </div>
+            <ul class="tags"><li>Docker</li><li>CUDA</li><li>Redis</li><li>Firestore</li><li>Azure Blob Storage</li><li>Firebase</li><li>Git</li><li>FFmpeg</li></ul>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ============ 05 Projects ============ -->
+      <section class="section" id="projects" data-chapter="Projects" aria-labelledby="projects-title">
+        <header class="section-head section-head-row" data-reveal>
+          <div>
+            <p class="index"><span class="rule"></span>Index <span class="sep">//</span> Side projects</p>
+            <h2 id="projects-title" class="giant" data-split>Projects</h2>
+            <p class="section-meta">Archive [06] <span class="sep">//</span> On GitHub</p>
+          </div>
+          <div class="view-toggle" role="group" aria-label="Project layout">
+            <button type="button" data-view="grid" aria-pressed="true">Grid</button>
+            <span class="sep" aria-hidden="true">//</span>
+            <button type="button" data-view="list" aria-pressed="false">List</button>
+          </div>
+        </header>
+
+        <ul class="archive" id="project-list" data-view="grid">
+          <li class="prj-card" data-reveal>
+            <a href="https://qa-system-orpin.vercel.app" target="_blank" rel="noopener noreferrer">
+              <span class="prj">PRJ_004 <span class="live"></span>Live</span>
+              <h3>QA Platform <span aria-hidden="true">&#8599;</span></h3>
+              <p>Bug tracking for small teams: projects, defects and a queue for developers, in light and dark themes.</p>
+              <dl class="spec spec-sm"><div><dt>Field</dt><dd>WEB_APP</dd></div><div><dt>Stack</dt><dd>REACT / VITE / TAILWIND / SUPABASE</dd></div></dl>
+            </a>
+          </li>
+          <li class="prj-card" data-reveal>
+            <a href="https://github.com/Kmlxgit/TensorTonic-Solutions" target="_blank" rel="noopener noreferrer">
+              <span class="prj">PRJ_005</span>
+              <h3>TensorTonic Solutions <span aria-hidden="true">&#8599;</span></h3>
+              <p>ML building blocks written from scratch, like ReLU, SELU, sigmoid and min-max scaling.</p>
+              <dl class="spec spec-sm"><div><dt>Field</dt><dd>ML_FUNDAMENTALS</dd></div><div><dt>Stack</dt><dd>PYTHON / NUMPY</dd></div></dl>
+            </a>
+          </li>
+          <li class="prj-card" data-reveal>
+            <a href="https://github.com/Kmlxgit/ML-heart-disease-predictor" target="_blank" rel="noopener noreferrer">
+              <span class="prj">PRJ_006</span>
+              <h3>Heart Disease Predictor <span aria-hidden="true">&#8599;</span></h3>
+              <p>A heart disease risk classifier with a small Python web app in front of it.</p>
+              <dl class="spec spec-sm"><div><dt>Field</dt><dd>CLASSIFICATION</dd></div><div><dt>Stack</dt><dd>PYTHON / WEB_APP</dd></div></dl>
+            </a>
+          </li>
+          <li class="prj-card" data-reveal>
+            <a href="https://github.com/Kmlxgit/bigMart-sales-prediction-model" target="_blank" rel="noopener noreferrer">
+              <span class="prj">PRJ_007</span>
+              <h3>BigMart Sales Prediction <span aria-hidden="true">&#8599;</span></h3>
+              <p>A sales forecasting model behind a web app that logs every prediction it makes.</p>
+              <dl class="spec spec-sm"><div><dt>Field</dt><dd>REGRESSION</dd></div><div><dt>Stack</dt><dd>PYTHON / WEB_APP</dd></div></dl>
+            </a>
+          </li>
+          <li class="prj-card" data-reveal>
+            <a href="https://github.com/Kmlxgit/Email-spam-model" target="_blank" rel="noopener noreferrer">
+              <span class="prj">PRJ_008</span>
+              <h3>Email Spam Model <span aria-hidden="true">&#8599;</span></h3>
+              <p>A spam classifier with a simple page where you paste a message and test it.</p>
+              <dl class="spec spec-sm"><div><dt>Field</dt><dd>NLP / CLASSIFICATION</dd></div><div><dt>Stack</dt><dd>PYTHON / WEB_APP</dd></div></dl>
+            </a>
+          </li>
+          <li class="prj-card" data-reveal>
+            <a href="https://github.com/Kmlxgit/OpenCV-Learn" target="_blank" rel="noopener noreferrer">
+              <span class="prj">PRJ_009</span>
+              <h3>OpenCV Experiments <span aria-hidden="true">&#8599;</span></h3>
+              <p>Practice with OpenCV: filters, flips, rotations, crops, drawing on frames and handling video.</p>
+              <dl class="spec spec-sm"><div><dt>Field</dt><dd>COMPUTER_VISION</dd></div><div><dt>Stack</dt><dd>PYTHON / OPENCV</dd></div></dl>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ============ 06 Record (education & certifications) ============ -->
+      <section class="section" id="about" data-chapter="Record" aria-labelledby="about-title">
+        <header class="section-head" data-reveal>
+          <p class="index"><span class="rule"></span>Index <span class="sep">//</span> Education and certifications</p>
+          <h2 id="about-title" class="giant" data-split>Record</h2>
+        </header>
+        <div class="record">
+          <div class="edu" data-reveal>
+            <p class="prj">EDU_01 <span class="sep">//</span> 2022.09 / 2026.06</p>
+            <h3>B.Tech, Computer Engineering</h3>
+            <p>Darshan University, Rajkot</p>
+            <p class="edu-cgpa"><span>8.41</span><small>CGPA</small></p>
+          </div>
+          <ul class="certs" data-reveal>
+            <li><em>Oracle</em><span>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</span><b>2026.02</b></li>
+            <li><em>Udemy</em><span>Deep Learning Specialization: Advanced AI, Hands-on Lab</span><b>2026.02</b></li>
+            <li><em>Red &amp; White Education, Skill India</em><span>Full Stack Development, Grade A</span><b>2025.04</b></li>
           </ul>
         </div>
       </section>
 
-      <!-- ============ Education & certifications ============ -->
-      <section class="section" id="about" aria-labelledby="about-title">
-        <div class="wrap">
-          <header class="section-head" data-reveal>
-            <p class="label"><span>05</span> Education &amp; certifications</p>
-            <h2 id="about-title">Foundations</h2>
-          </header>
-
-          <div class="cred-grid">
-            <div class="cred-card" data-reveal>
-              <p class="cred-kind">Education</p>
-              <h3>B.Tech, Computer Engineering</h3>
-              <p>Darshan University, Rajkot</p>
-              <p class="cred-foot"><span>Sep 2022 &ndash; Jun 2026</span><span class="cgpa">CGPA <strong>8.41</strong></span></p>
-            </div>
-            <ul class="cred-list" data-reveal>
-              <li>
-                <p class="cred-kind">Feb 2026</p>
-                <h3>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</h3>
-              </li>
-              <li>
-                <p class="cred-kind">Feb 2026</p>
-                <h3>Deep Learning Specialization: Advanced AI, Hands-on Lab <span>&middot; Udemy</span></h3>
-              </li>
-              <li>
-                <p class="cred-kind">Apr 2025</p>
-                <h3>Full Stack Development (Grade A) <span>&middot; Red &amp; White Education, Skill India</span></h3>
-              </li>
-            </ul>
+      <!-- ============ 07 Contact ============ -->
+      <section class="section contact" id="contact" data-chapter="Contact" aria-labelledby="contact-title">
+        <p class="index" data-reveal><span class="rule"></span>Index <span class="sep">//</span> Contact</p>
+        <h2 id="contact-title" class="giant" data-split>Contact</h2>
+        <p class="contact-note" data-reveal>For work, a question about one of these projects, or anything else, email me.</p>
+        <a class="contact-mail" href="mailto:kamal07.work@gmail.com" data-reveal>kamal07.work@gmail.com</a>
+        <ul class="contact-links" data-reveal>
+          <li><a class="btn" href="https://www.linkedin.com/in/kamal-sagpariya-00461226b/" target="_blank" rel="noopener noreferrer"><span>LinkedIn &#8599;</span></a></li>
+          <li><a class="btn" href="https://github.com/Kmlxgit" target="_blank" rel="noopener noreferrer"><span>GitHub &#8599;</span></a></li>
+        </ul>
+        <div class="where" data-reveal>
+          <div class="where-card">
+            <p class="prj">Base <span class="sep">//</span> GNR</p>
+            <h3>Gandhinagar</h3>
+            <p class="where-cap">Bosc Tech Labs</p>
+            <dl><div><dt>Lat</dt><dd>23.2156 N</dd></div><div><dt>Lon</dt><dd>72.6369 E</dd></div><div><dt>Local</dt><dd class="clock">UTC+5:30</dd></div></dl>
           </div>
-        </div>
-      </section>
-
-      <!-- ============ Contact ============ -->
-      <section class="section contact" id="contact" aria-labelledby="contact-title">
-        <div class="wrap">
-          <div class="contact-card" data-reveal>
-            <p class="label"><span>06</span> Contact</p>
-            <h2 id="contact-title">Have a vision or LLM problem worth solving? <em>Let&rsquo;s talk.</em></h2>
-            <a class="contact-mail" href="mailto:kamal07.work@gmail.com">kamal07.work@gmail.com</a>
-            <ul class="contact-links">
-              <li><a href="https://www.linkedin.com/in/kamal-sagpariya-00461226b/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a></li>
-              <li><a href="https://github.com/Kmlxgit" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a></li>
-              <li><a href="resume.pdf" download="Kamal_Sagpariya_AI_ML_Engineer.pdf">R&eacute;sum&eacute; (PDF)</a></li>
-            </ul>
-            <p class="contact-where">Based in Rajkot, Gujarat, India</p>
+          <div class="where-card">
+            <p class="prj">Studied <span class="sep">//</span> RJT</p>
+            <h3>Rajkot</h3>
+            <p class="where-cap">Darshan University</p>
+            <dl><div><dt>Lat</dt><dd>22.3039 N</dd></div><div><dt>Lon</dt><dd>70.8022 E</dd></div><div><dt>Local</dt><dd class="clock">UTC+5:30</dd></div></dl>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <p>&copy; 2026 Kamal Sagpariya</p>
-        <p>Hand-built &mdash; no frameworks, no trackers.</p>
-      </div>
+      <p>&copy; 2026 Kamal Sagpariya</p>
+      <p>Built by hand <span class="sep">//</span> No frameworks <span class="sep">//</span> No trackers</p>
+      <a href="#top">Back to top &#8593;</a>
     </footer>
   </body>
 </html>

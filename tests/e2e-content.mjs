@@ -34,6 +34,11 @@ export default ({ withPage, assert, URL_ }) => ({
     });
   },
 
+  async faviconServed() {
+    const res = await fetch(new URL('/favicon.svg', URL_));
+    assert(res.status === 200, `favicon.svg status ${res.status}`);
+  },
+
   async resumeServed() {
     const res = await fetch(new URL('/resume.pdf', URL_));
     assert(res.status === 200, `resume.pdf status ${res.status}`);

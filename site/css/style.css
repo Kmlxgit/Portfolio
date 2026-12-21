@@ -370,7 +370,8 @@ a:hover {
 .hero::before {
   content: '';
   position: absolute;
-  inset: -20% -10% auto auto;
+  top: 0; /* gradient is transparent beyond 70% of its radius, so nothing is clipped */
+  right: -10%;
   width: min(60rem, 90vw);
   aspect-ratio: 1;
   background: radial-gradient(closest-side, var(--accent-soft), transparent 70%);
@@ -561,32 +562,42 @@ a:hover {
 }
 
 .pipeline {
-  display: flex;
-  flex-wrap: wrap;
-  row-gap: 0.6rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 1.25rem 0;
   margin: 0;
-  padding: 1.5rem 0 0;
-  border-top: 1px dashed var(--line);
+  padding: 0.5rem 0 0;
   list-style: none;
   counter-reset: step;
 }
+/* Each step sits on a shared hairline track with an accent node. */
 .pipeline li {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.45rem;
+  position: relative;
+  padding: 1.1rem 1rem 0 0;
+  border-top: 1px solid var(--line);
   font-size: 0.875rem;
+  line-height: 1.4;
   counter-increment: step;
 }
 .pipeline li::before {
   content: counter(step, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.3rem;
   font-size: 0.7rem;
+  letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
   color: var(--accent);
 }
-.pipeline li:not(:last-child)::after {
-  content: '\2192';
-  margin-inline: 0.7rem 0.55rem;
-  color: var(--muted);
+.pipeline li::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--surface);
 }
 
 @media (max-width: 860px) {

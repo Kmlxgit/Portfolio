@@ -482,7 +482,6 @@ button { font: inherit; color: inherit; }
 }
 /* ASCII rendering (portrait.js) replaces the photo on screen; the photo stays for screen readers, no-JS and print */
 .portrait-ascii { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.portrait.ascii-on { cursor: crosshair; }
 .portrait.ascii-on img { opacity: 0; }
 .hero-foot {
   position: relative;

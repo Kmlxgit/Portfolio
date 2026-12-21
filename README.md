@@ -5,7 +5,7 @@ The whole site is about 250 KB (a third of it the portrait photo), plus the 100 
 
 The look is a dark HUD style: wide display type, small monospace labels with `//` separators, numbered
 project sheets, a section menu docked to the bottom of a framed screen, a scrolling ticker, a short boot screen, and a portrait in the hero drawn as live ASCII with green code rain
-(move the cursor over it to see the real photo).
+(a finer grid of characters on the face keeps it recognisable).
 
 ```
 site/            everything that gets deployed

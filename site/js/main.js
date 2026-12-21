@@ -27,4 +27,37 @@
       syncToggleLabel(toggle);
     });
   }
+
+  /* Reveal sections as they scroll into view. */
+  var items = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    );
+    items.forEach(function (el) {
+      io.observe(el);
+    });
+  } else {
+    items.forEach(function (el) {
+      el.classList.add('in');
+    });
+  }
+
+  /* Hairline under the header once the page has scrolled. */
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () {
+      header.classList.toggle('scrolled', window.scrollY > 8);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
 })();

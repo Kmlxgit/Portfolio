@@ -52,4 +52,5 @@ the tests start their own server on port 5055.
 
 ## Deploy
 
-`vercel.json` serves `site/` as is. Any static host works: upload the contents of `site/`.
+`vercel.json` (Vercel) and `netlify.toml` (Netlify) both serve `site/` as is, with no build step.
+Any static host works: upload the contents of `site/`.

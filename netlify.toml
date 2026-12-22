@@ -1,0 +1,14 @@
+# Netlify: serve site/ as is. There is no build step.
+[build]
+  publish = "site"
+  command = "echo 'static site, nothing to build'"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

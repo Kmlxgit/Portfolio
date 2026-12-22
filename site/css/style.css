@@ -451,7 +451,7 @@ button { font: inherit; color: inherit; }
   justify-content: space-between;
   align-self: stretch;
   padding: clamp(8px, 3vh, 40px) 0;
-  color: var(--dim);
+  color: var(--accent);
   font: 800 var(--t-giant) / 0.92 var(--display);
   letter-spacing: -0.035em;
   text-transform: uppercase;

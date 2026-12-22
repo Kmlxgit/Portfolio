@@ -87,7 +87,7 @@
     sc.drawImage(img, 0, 0, sil.width, sil.height);
     sc.globalCompositeOperation = 'source-in';
     var g = sc.createLinearGradient(0, 0, 0, sil.height);
-    g.addColorStop(0, 'rgba(5,5,5,0.95)'); g.addColorStop(0.8, 'rgba(5,5,5,0.95)'); g.addColorStop(1, 'rgba(5,5,5,0)');
+    g.addColorStop(0, 'rgba(5,5,5,1)'); g.addColorStop(0.8, 'rgba(5,5,5,1)'); g.addColorStop(1, 'rgba(5,5,5,0)');
     sc.fillStyle = g; sc.fillRect(0, 0, sil.width, sil.height);
     return true;
   }
